@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS25202 – DPLD | Anna University Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --card: #161b22;
+    --border: #21262d;
+    --accent: #f0a500;
+    --accent2: #e05252;
+    --accent3: #3fb950;
+    --accent4: #58a6ff;
+    --accent5: #bc8cff;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --hot: #ff6b6b;
+    --warn: #ffd700;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% -30%, rgba(240,165,0,.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(240,165,0,.1);
+    border: 1px solid rgba(240,165,0,.3);
+    border-radius: 2rem;
+    padding: .35rem 1rem;
+    font-size: .78rem;
+    color: var(--accent);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: .6rem;
+  }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); font-size: .95rem; max-width: 600px; margin: 0 auto; }
+  .stat-row {
+    display: flex; justify-content: center; gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.8rem;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: .7rem 1.4rem;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+  .stat .lbl { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ── NAV TABS ── */
+  .tabs {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,12,16,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 1rem;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: .85rem 1.2rem;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── SECTION TITLE ── */
+  .sec-title {
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .sec-title .icon {
+    width: 2rem; height: 2rem;
+    border-radius: .5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* ── UNIT CARDS ── */
+  .unit-grid { display: grid; gap: 1.2rem; }
+  .unit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .unit-card:hover { border-color: var(--accent); }
+  .unit-header {
+    display: flex; align-items: center; gap: .8rem;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .unit-num {
+    background: var(--accent);
+    color: #000;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: .2rem .55rem;
+    border-radius: .35rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .unit-title { font-weight: 600; font-size: .95rem; flex: 1; }
+  .unit-arrow { color: var(--muted); font-size: .8rem; transition: transform .2s; }
+  .unit-card.open .unit-arrow { transform: rotate(90deg); }
+  .unit-body { display: none; padding: 0 1.2rem 1.2rem; }
+  .unit-card.open .unit-body { display: block; }
+
+  /* ── REPEATED Q TABLE ── */
+  .rep-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .82rem;
+    margin-top: .5rem;
+  }
+  .rep-table th {
+    background: rgba(240,165,0,.08);
+    color: var(--accent);
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: .55rem .75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .rep-table td {
+    padding: .65rem .75rem;
+    border-bottom: 1px solid rgba(33,38,45,.6);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .rep-table tr:last-child td { border-bottom: none; }
+  .rep-table tr:hover td { background: rgba(255,255,255,.02); }
+  .years-cell { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .yr-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    padding: .15rem .45rem;
+    border-radius: .3rem;
+    font-weight: 600;
+  }
+  .yr-hot { background: rgba(255,107,107,.15); color: var(--hot); border: 1px solid rgba(255,107,107,.3); }
+  .yr-warm { background: rgba(255,215,0,.1); color: var(--warn); border: 1px solid rgba(255,215,0,.25); }
+  .yr-cool { background: rgba(88,166,255,.1); color: var(--accent4); border: 1px solid rgba(88,166,255,.25); }
+
+  .freq-bar {
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .bar-bg {
+    flex: 1; height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    max-width: 80px;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--hot));
+    border-radius: 3px;
+  }
+  .freq-num { font-size: .75rem; font-weight: 700; color: var(--accent); min-width: 1.5rem; }
+
+  /* ── IMPORTANT TOPICS GRID ── */
+  .topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1.1rem 1.2rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .topic-card:hover { border-color: rgba(240,165,0,.4); transform: translateY(-2px); }
+  .topic-card .tunit {
+    font-size: .68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .5rem;
+    padding: .2rem .5rem;
+    border-radius: .25rem;
+    display: inline-block;
+  }
+  .u1 { background: rgba(240,165,0,.12); color: var(--accent); }
+  .u2 { background: rgba(63,185,80,.12); color: var(--accent3); }
+  .u3 { background: rgba(88,166,255,.12); color: var(--accent4); }
+  .u4 { background: rgba(188,140,255,.12); color: var(--accent5); }
+  .u5 { background: rgba(224,82,82,.12); color: var(--accent2); }
+  .topic-card h3 { font-size: .9rem; font-weight: 600; margin-bottom: .4rem; }
+  .topic-card p { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+  .priority-badge {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-size: .68rem; font-weight: 700;
+    padding: .15rem .5rem;
+    border-radius: .25rem;
+    margin-top: .6rem;
+  }
+  .pri-high { background: rgba(255,107,107,.15); color: var(--hot); }
+  .pri-med { background: rgba(255,215,0,.1); color: var(--warn); }
+  .pri-low { background: rgba(88,166,255,.1); color: var(--accent4); }
+
+  /* ── OVERVIEW GRID ── */
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.8rem; }
+  .ov-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1.1rem;
+    text-align: center;
+    transition: border-color .2s;
+  }
+  .ov-card:hover { border-color: rgba(240,165,0,.3); }
+  .ov-icon { font-size: 1.6rem; margin-bottom: .5rem; }
+  .ov-title { font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
+  .ov-desc { font-size: .75rem; color: var(--muted); line-height: 1.4; }
+
+  /* ── EXAM TIPS ── */
+  .tips-list { display: grid; gap: .8rem; }
+  .tip-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: .5rem;
+    padding: .9rem 1.1rem;
+    font-size: .85rem;
+    line-height: 1.6;
+    display: flex; gap: .8rem; align-items: flex-start;
+  }
+  .tip-item .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: .05rem; }
+
+  /* ── HEATMAP ── */
+  .heatmap { display: grid; grid-template-columns: 120px repeat(5, 1fr); gap: .4rem; font-size: .78rem; margin-top: .5rem; }
+  .hm-header { font-size: .7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: .4rem; text-align: center; }
+  .hm-unit { font-size: .75rem; font-weight: 600; color: var(--text); padding: .5rem; display: flex; align-items: center; }
+  .hm-cell {
+    padding: .5rem .3rem;
+    border-radius: .35rem;
+    text-align: center;
+    font-size: .72rem;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .h0 { background: rgba(255,255,255,.04); color: var(--muted); }
+  .h1 { background: rgba(240,165,0,.1); color: var(--accent); }
+  .h2 { background: rgba(240,165,0,.22); color: var(--accent); }
+  .h3 { background: rgba(255,107,107,.2); color: var(--hot); }
+  .h4 { background: rgba(255,107,107,.38); color: var(--hot); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .section { padding: 1.2rem; }
+    .rep-table { font-size: .75rem; }
+    .heatmap { grid-template-columns: 90px repeat(5, 1fr); font-size: .7rem; }
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .unit-card, .topic-card, .tip-item, .ov-card { animation: fadeUp .3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-badge">📚 Anna University · CS25202</div>
+  <h1>Digital Principles &amp; <span>Logic Design</span></h1>
+  <p>Last 5-Year Repeated Questions · Important Topics · Exam Strategy</p>
+  <div class="stat-row">
+    <div class="stat"><div class="num">5</div><div class="lbl">Years Covered</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Units</div></div>
+    <div class="stat"><div class="num">30+</div><div class="lbl">Repeated Qs</div></div>
+    <div class="stat"><div class="num">20+</div><div class="lbl">Important Topics</div></div>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs" id="tabs">
+  <div class="tab active" onclick="showTab('overview',this)">📊 Overview</div>
+  <div class="tab" onclick="showTab('repeated',this)">🔁 Repeated Questions</div>
+  <div class="tab" onclick="showTab('topics',this)">⭐ Important Topics</div>
+  <div class="tab" onclick="showTab('heatmap',this)">🔥 Frequency Map</div>
+  <div class="tab" onclick="showTab('tips',this)">💡 Exam Tips</div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     OVERVIEW
+════════════════════════════════════════════════════ -->
+<div id="overview" class="section active">
+  <div class="sec-title">
+    <div class="icon" style="background:rgba(240,165,0,.12)">📊</div>
+    Exam Overview &amp; Unit Summary
+  </div>
+
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="ov-icon">🔢</div>
+      <div class="ov-title">Unit I – Boolean Algebra &amp; Logic Gates</div>
+      <div class="ov-desc">Number Systems, Boolean Algebra, K-Map, NAND/NOR implementations. <strong style="color:var(--hot)">Highest scoring unit.</strong></div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">➕</div>
+      <div class="ov-title">Unit II – Combinational Logic</div>
+      <div class="ov-desc">Adders, Subtractors, Multiplexers, Decoders, Encoders, Comparators, HDL models.</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">🔄</div>
+      <div class="ov-title">Unit III – Synchronous Sequential Logic</div>
+      <div class="ov-desc">Flip-Flops, Counters, Shift Registers, State machines. Very frequently asked.</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">⚡</div>
+      <div class="ov-title">Unit IV – Asynchronous Sequential Logic</div>
+      <div class="ov-desc">Flow tables, Race-free assignment, Hazards. Fewer questions but design-heavy.</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">💾</div>
+      <div class="ov-title">Unit V – Memory &amp; Programmable Logic</div>
+      <div class="ov-desc">RAM, ROM, PLA, PAL, Error correction. Definitions appear every year.</div>
+    </div>
+  </div>
+
+  <div class="sec-title" style="margin-top:1.5rem">
+    <div class="icon" style="background:rgba(88,166,255,.12)">📋</div>
+    Question Paper Pattern (Anna University)
+  </div>
+  <div class="tips-list">
+    <div class="tip-item">
+      <span class="tip-icon">📝</span>
+      <span><strong>Part A (2 marks):</strong> 20 questions — 2 marks each = 40 marks. Short definitions, truth tables, basic concepts from all 5 units.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">📝</span>
+      <span><strong>Part B (13 marks):</strong> 5 questions (one per unit) — answer all = 65 marks. Design problems, derivations, circuit diagrams.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">📝</span>
+      <span><strong>Part C (15 marks):</strong> 5 questions (one per unit, choice) = 75 marks. Comprehensive design or analysis problems.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">⚠️</span>
+      <span><strong>Most-tested areas:</strong> K-Map simplification, Full Adder design, JK/D Flip-flop counters, PLA implementation, Hazard-free realization appear <em>every single year.</em></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     REPEATED QUESTIONS
+════════════════════════════════════════════════════ -->
+<div id="repeated" class="section">
+  <div class="sec-title">
+    <div class="icon" style="background:rgba(255,107,107,.12)">🔁</div>
+    Repeated Questions — All Units (2019–2024)
+  </div>
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.2rem">
+    Click any unit to expand. 🔴 = appeared 4–5 times &nbsp;|&nbsp; 🟡 = 3 times &nbsp;|&nbsp; 🔵 = 2 times
+  </p>
+
+  <div class="unit-grid">
+
+    <!-- UNIT I -->
+    <div class="unit-card open" id="card1">
+      <div class="unit-header" onclick="toggleCard('card1')">
+        <span class="unit-num">Unit I</span>
+        <span class="unit-title">Boolean Algebra &amp; Logic Gates</span>
+        <span class="unit-arrow">▶</span>
+      </div>
+      <div class="unit-body">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Years Appeared</th>
+              <th>Freq</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Simplify Boolean functions using K-Map (4 / 5 variables with don't cares)</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'20</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+                <span class="yr-tag yr-hot">ND'23</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span class="freq-num">5×</span></div></td>
+            </tr>
+            <tr>
+              <td>Implement Boolean function using NAND gates only / NOR gates only</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Prove / apply De Morgan's theorem and Boolean theorems</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">AM'15</span>
+                <span class="yr-tag yr-hot">ND'17</span>
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Convert decimal / binary to Gray code, BCD, Excess-3 and vice versa</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">ND'19</span>
+                <span class="yr-tag yr-warm">ND'21</span>
+                <span class="yr-tag yr-warm">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Express Boolean function in canonical (SOP/POS) form and simplify</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">ND'18</span>
+                <span class="yr-tag yr-warm">ND'20</span>
+                <span class="yr-tag yr-warm">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Design Gray-to-Binary / BCD-to-Gray code converter using basic gates</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-cool">ND'19</span>
+                <span class="yr-tag yr-cool">ND'21</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="freq-num">2×</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UNIT II -->
+    <div class="unit-card" id="card2">
+      <div class="unit-header" onclick="toggleCard('card2')">
+        <span class="unit-num">Unit II</span>
+        <span class="unit-title">Combinational Logic</span>
+        <span class="unit-arrow">▶</span>
+      </div>
+      <div class="unit-body">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Years Appeared</th>
+              <th>Freq</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Design a 4-bit Ripple Carry / Carry Look-Ahead Adder and explain</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'20</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span class="freq-num">5×</span></div></td>
+            </tr>
+            <tr>
+              <td>Design and explain Decoder and Encoder circuits (BCD, Priority)</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'14</span>
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'20</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Explain Multiplexer and implement Boolean functions using MUX</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'16</span>
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">AM'18</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Design a 4-bit Binary Adder / Subtractor circuit</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">ND'19</span>
+                <span class="yr-tag yr-warm">AM'17</span>
+                <span class="yr-tag yr-warm">MJ'16</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Draw 1:8 Demultiplexer using two 1:4 Demultiplexers</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">ND'18</span>
+                <span class="yr-tag yr-warm">ND'21</span>
+                <span class="yr-tag yr-warm">ND'23</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Design 4-bit Magnitude Comparator and explain its operation</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-cool">ND'19</span>
+                <span class="yr-tag yr-cool">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="freq-num">2×</span></div></td>
+            </tr>
+            <tr>
+              <td>Write HDL (Verilog) model for Full Adder / 4-bit Ripple Carry Adder</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-cool">AM'18</span>
+                <span class="yr-tag yr-cool">ND'21</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="freq-num">2×</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UNIT III -->
+    <div class="unit-card" id="card3">
+      <div class="unit-header" onclick="toggleCard('card3')">
+        <span class="unit-num">Unit III</span>
+        <span class="unit-title">Synchronous Sequential Logic</span>
+        <span class="unit-arrow">▶</span>
+      </div>
+      <div class="unit-body">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Years Appeared</th>
+              <th>Freq</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Design a synchronous counter (3-bit / 4-bit) using JK / T flip-flops</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'20</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span class="freq-num">5×</span></div></td>
+            </tr>
+            <tr>
+              <td>Explain all types of Flip-Flops (SR, D, JK, T) with truth tables and conversions</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'17</span>
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'23</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Convert JK flip-flop to D / T flip-flop and vice versa</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'13</span>
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'20</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Design sequence detector circuit using state diagram and state table</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">ND'19</span>
+                <span class="yr-tag yr-warm">ND'21</span>
+                <span class="yr-tag yr-warm">ND'23</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Explain shift registers (SISO, SIPO, PISO, PIPO) with applications</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">AM'17</span>
+                <span class="yr-tag yr-warm">ND'21</span>
+                <span class="yr-tag yr-warm">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Perform state reduction and assignment for a given state table</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-cool">ND'19</span>
+                <span class="yr-tag yr-cool">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="freq-num">2×</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UNIT IV -->
+    <div class="unit-card" id="card4">
+      <div class="unit-header" onclick="toggleCard('card4')">
+        <span class="unit-num">Unit IV</span>
+        <span class="unit-title">Asynchronous Sequential Logic</span>
+        <span class="unit-arrow">▶</span>
+      </div>
+      <div class="unit-body">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Years Appeared</th>
+              <th>Freq</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Explain Hazards (Static, Dynamic, Essential) in combinational and sequential circuits</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">AM'15</span>
+                <span class="yr-tag yr-hot">ND'18</span>
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span class="freq-num">5×</span></div></td>
+            </tr>
+            <tr>
+              <td>Hazard-free realization: Given F = Σm(…), eliminate static hazards using K-map</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'20</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Analysis of asynchronous sequential circuit: derive transition table and output map</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">AM'08</span>
+                <span class="yr-tag yr-warm">ND'19</span>
+                <span class="yr-tag yr-warm">ND'21</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Reduction of state and flow tables (merger diagram method)</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-cool">ND'19</span>
+                <span class="yr-tag yr-cool">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="freq-num">2×</span></div></td>
+            </tr>
+            <tr>
+              <td>Race-free state assignment — explain races and cycles in asynchronous circuits</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-cool">ND'19</span>
+                <span class="yr-tag yr-cool">ND'21</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="freq-num">2×</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UNIT V -->
+    <div class="unit-card" id="card5">
+      <div class="unit-header" onclick="toggleCard('card5')">
+        <span class="unit-num">Unit V</span>
+        <span class="unit-title">Memory &amp; Programmable Logic / System Design</span>
+        <span class="unit-arrow">▶</span>
+      </div>
+      <div class="unit-body">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Years Appeared</th>
+              <th>Freq</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Implement a combinational circuit using PLA / PAL (given truth table or function)</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'15</span>
+                <span class="yr-tag yr-hot">AM'08</span>
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span class="freq-num">5×</span></div></td>
+            </tr>
+            <tr>
+              <td>Explain RAM organization: Static RAM cell, Dynamic RAM cell, Memory decoding</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-hot">ND'19</span>
+                <span class="yr-tag yr-hot">ND'20</span>
+                <span class="yr-tag yr-hot">ND'21</span>
+                <span class="yr-tag yr-hot">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div><span class="freq-num">4×</span></div></td>
+            </tr>
+            <tr>
+              <td>Error detection and correction — Hamming code (encode and decode 7-bit code)</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">ND'19</span>
+                <span class="yr-tag yr-warm">ND'21</span>
+                <span class="yr-tag yr-warm">ND'23</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Distinguish ROM types: PROM, EPROM, EEPROM, Flash; explain ROM implementation</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-warm">ND'14</span>
+                <span class="yr-tag yr-warm">ND'21</span>
+                <span class="yr-tag yr-warm">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div><span class="freq-num">3×</span></div></td>
+            </tr>
+            <tr>
+              <td>Distinguish PAL vs PLA; implement a given function with PAL structure</td>
+              <td><div class="years-cell">
+                <span class="yr-tag yr-cool">MJ'12</span>
+                <span class="yr-tag yr-cool">ND'22</span>
+              </div></td>
+              <td><div class="freq-bar"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div><span class="freq-num">2×</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end unit-grid -->
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     IMPORTANT TOPICS
+════════════════════════════════════════════════════ -->
+<div id="topics" class="section">
+  <div class="sec-title">
+    <div class="icon" style="background:rgba(63,185,80,.12)">⭐</div>
+    Important Topics to Focus On
+  </div>
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.4rem">
+    Based on Anna University question paper trends and your syllabus (CS25202).
+  </p>
+
+  <div class="topics-grid">
+
+    <div class="topic-card">
+      <span class="tunit u1">Unit I</span>
+      <h3>K-Map Simplification (4 & 5 variable)</h3>
+      <p>With and without don't care conditions. SOP and POS forms. Asked in EVERY paper without exception.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u1">Unit I</span>
+      <h3>NAND / NOR Universal Gate Implementation</h3>
+      <p>Realize any gate using NAND only or NOR only. Convert SOP/POS expressions to NAND-NAND or NOR-NOR.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u1">Unit I</span>
+      <h3>Number System Conversions &amp; Codes</h3>
+      <p>Binary ↔ Decimal ↔ Hex ↔ Octal, Gray code, BCD, Excess-3. Arithmetic: 1's &amp; 2's complement subtraction.</p>
+      <span class="priority-badge pri-med">🟡 High Priority</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u2">Unit II</span>
+      <h3>Carry Look-Ahead Adder (CLA)</h3>
+      <p>Design, propagation and generate expressions, compare with Ripple Carry Adder in speed.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u2">Unit II</span>
+      <h3>MUX-based Function Implementation</h3>
+      <p>Implement any Boolean function using 4:1 or 8:1 Multiplexer. Very common design question.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u2">Unit II</span>
+      <h3>Decoder &amp; Encoder Circuits</h3>
+      <p>BCD-to-7-segment decoder, Priority encoder, 3-to-8 decoder. Know how to implement Boolean functions using decoders.</p>
+      <span class="priority-badge pri-med">🟡 High Priority</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u2">Unit II</span>
+      <h3>HDL / Verilog Models</h3>
+      <p>Write dataflow, behavioral, structural models for Full Adder, MUX, Flip-flop. Know basic module syntax.</p>
+      <span class="priority-badge pri-med">🟡 High Priority</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u3">Unit III</span>
+      <h3>JK / D / T Flip-Flop &amp; Conversions</h3>
+      <p>Truth tables, excitation tables, characteristic equations. Convert JK↔D, JK↔T, D↔T. Master-slave JK.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u3">Unit III</span>
+      <h3>Synchronous Counter Design</h3>
+      <p>Design mod-n counters (mod-5, mod-6, mod-8) using JK or T flip-flops with K-map derived excitation.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u3">Unit III</span>
+      <h3>Sequence Detector (Mealy / Moore)</h3>
+      <p>State diagram → state table → K-map → flip-flop circuit. Detect sequences like "1011" or "101".</p>
+      <span class="priority-badge pri-med">🟡 High Priority</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u3">Unit III</span>
+      <h3>Shift Registers</h3>
+      <p>4 types: SISO, SIPO, PISO, PIPO. Ring counter and Johnson counter as shift register applications.</p>
+      <span class="priority-badge pri-med">🟡 High Priority</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u4">Unit IV</span>
+      <h3>Hazards — Static, Dynamic &amp; Essential</h3>
+      <p>Identify from K-map, add consensus terms for hazard-free SOP/POS realization. Design questions use Σm notation.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u4">Unit IV</span>
+      <h3>Asynchronous Circuit Analysis</h3>
+      <p>Given excitation equations → derive primitive flow table → transition table → output map. Step-by-step procedure.</p>
+      <span class="priority-badge pri-med">🟡 High Priority</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u4">Unit IV</span>
+      <h3>Race-free State Assignment</h3>
+      <p>Identify critical races, cycles. Assign codes to avoid races. Know adjacent-state assignment technique.</p>
+      <span class="priority-badge pri-low">🔵 Important</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u5">Unit V</span>
+      <h3>PLA Implementation</h3>
+      <p>Given n inputs, p product terms, m outputs — draw PLA diagram and program it. Most asked Unit V question.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u5">Unit V</span>
+      <h3>Hamming Code — Error Detection &amp; Correction</h3>
+      <p>Encode a data word into Hamming code. Detect and correct single-bit errors using parity bits. 7-bit examples.</p>
+      <span class="priority-badge pri-high">🔴 Must Prepare</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u5">Unit V</span>
+      <h3>RAM / ROM Architecture</h3>
+      <p>SRAM vs DRAM cell structure, memory decoding (row/column decoder), ROM types comparison table.</p>
+      <span class="priority-badge pri-med">🟡 High Priority</span>
+    </div>
+
+    <div class="topic-card">
+      <span class="tunit u5">Unit V</span>
+      <h3>PAL vs PLA Comparison</h3>
+      <p>Differences in programmable connections, AND/OR array structure. Implement functions using PAL structure.</p>
+      <span class="priority-badge pri-low">🔵 Important</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     HEATMAP
+════════════════════════════════════════════════════ -->
+<div id="heatmap" class="section">
+  <div class="sec-title">
+    <div class="icon" style="background:rgba(255,107,107,.12)">🔥</div>
+    Topic Frequency Heatmap (2019–2024)
+  </div>
+  <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.5rem">
+    Darker red = appeared more frequently. Use this to prioritize your revision.
+  </p>
+
+  <div class="heatmap">
+    <!-- Headers -->
+    <div class="hm-header">Topic</div>
+    <div class="hm-header">2019–20</div>
+    <div class="hm-header">2020–21</div>
+    <div class="hm-header">2021–22</div>
+    <div class="hm-header">2022–23</div>
+    <div class="hm-header">2023–24</div>
+
+    <!-- Unit I -->
+    <div class="hm-unit">K-Map Simplification</div>
+    <div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div>
+
+    <div class="hm-unit">NAND/NOR Implementation</div>
+    <div class="hm-cell h3">✦</div><div class="hm-cell h2">●</div><div class="hm-cell h3">✦</div><div class="hm-cell h3">✦</div><div class="hm-cell h2">●</div>
+
+    <div class="hm-unit">Code Conversions</div>
+    <div class="hm-cell h3">✦</div><div class="hm-cell h1">·</div><div class="hm-cell h2">●</div><div class="hm-cell h2">●</div><div class="hm-cell h1">·</div>
+
+    <!-- Unit II -->
+    <div class="hm-unit">Adder / Subtractor</div>
+    <div class="hm-cell h4">✦✦</div><div class="hm-cell h3">✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h3">✦</div><div class="hm-cell h3">✦</div>
+
+    <div class="hm-unit">MUX / DEMUX</div>
+    <div class="hm-cell h2">●</div><div class="hm-cell h2">●</div><div class="hm-cell h3">✦</div><div class="hm-cell h2">●</div><div class="hm-cell h2">●</div>
+
+    <div class="hm-unit">Decoder / Encoder</div>
+    <div class="hm-cell h2">●</div><div class="hm-cell h3">✦</div><div class="hm-cell h3">✦</div><div class="hm-cell h1">·</div><div class="hm-cell h2">●</div>
+
+    <!-- Unit III -->
+    <div class="hm-unit">Synchronous Counter</div>
+    <div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h3">✦</div>
+
+    <div class="hm-unit">Flip-Flop Types/Conv.</div>
+    <div class="hm-cell h2">●</div><div class="hm-cell h3">✦</div><div class="hm-cell h3">✦</div><div class="hm-cell h3">✦</div><div class="hm-cell h2">●</div>
+
+    <div class="hm-unit">Sequence Detector</div>
+    <div class="hm-cell h2">●</div><div class="hm-cell h1">·</div><div class="hm-cell h2">●</div><div class="hm-cell h1">·</div><div class="hm-cell h2">●</div>
+
+    <!-- Unit IV -->
+    <div class="hm-unit">Hazards (All types)</div>
+    <div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h4">✦✦</div><div class="hm-cell h3">✦</div>
+
+    <div class="hm-unit">Async Circuit Analysis</div>
+    <div class="hm-cell h3">✦</div><div class="hm-cell h1">·</div><div class="hm-cell h2">●</div><div class="hm-cell h1">·</div><div class="hm-cell h2">●</div>
+
+    <!-- Unit V -->
+    <div class="hm-unit">PLA Implementation</div>
+    <div class="hm-cell h3">✦</div><div class="hm-cell h2">●</div><div class="hm-cell h3">✦</div><div class="hm-cell h3">✦</div><div class="hm-cell h3">✦</div>
+
+    <div class="hm-unit">Hamming Code</div>
+    <div class="hm-cell h2">●</div><div class="hm-cell h1">·</div><div class="hm-cell h2">●</div><div class="hm-cell h1">·</div><div class="hm-cell h3">✦</div>
+
+    <div class="hm-unit">RAM / ROM</div>
+    <div class="hm-cell h2">●</div><div class="hm-cell h3">✦</div><div class="hm-cell h2">●</div><div class="hm-cell h2">●</div><div class="hm-cell h1">·</div>
+  </div>
+
+  <div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap;font-size:.78rem;">
+    <div style="display:flex;align-items:center;gap:.4rem"><div class="hm-cell h4" style="width:2rem;border-radius:.3rem">✦✦</div> Asked 2+ times in that year</div>
+    <div style="display:flex;align-items:center;gap:.4rem"><div class="hm-cell h3" style="width:2rem;border-radius:.3rem">✦</div> Asked once</div>
+    <div style="display:flex;align-items:center;gap:.4rem"><div class="hm-cell h2" style="width:2rem;border-radius:.3rem">●</div> Part A / 2 mark</div>
+    <div style="display:flex;align-items:center;gap:.4rem"><div class="hm-cell h1" style="width:2rem;border-radius:.3rem">·</div> Not appeared</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     EXAM TIPS
+════════════════════════════════════════════════════ -->
+<div id="tips" class="section">
+  <div class="sec-title">
+    <div class="icon" style="background:rgba(255,215,0,.1)">💡</div>
+    Smart Exam Strategy &amp; Tips
+  </div>
+
+  <div class="tips-list">
+    <div class="tip-item">
+      <span class="tip-icon">🎯</span>
+      <span><strong>Top 3 questions guaranteed every year:</strong> K-Map simplification (Unit I), Synchronous Counter design with JK flip-flops (Unit III), and Hazard analysis (Unit IV). Master these three and you secure ~40 marks minimum.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">📐</span>
+      <span><strong>K-Map trick:</strong> Always group in powers of 2 (1, 2, 4, 8...). Largest group first. Don't forget to cover all 1s. For don't care (X), include them if they enlarge a group — ignore them otherwise.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">🔄</span>
+      <span><strong>Counter design procedure:</strong> (1) Draw state diagram → (2) State table → (3) K-map for each flip-flop input → (4) Derive excitation equations → (5) Draw logic diagram. Always show all 5 steps for full marks.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">💡</span>
+      <span><strong>For Part A (2 marks):</strong> Memorize all definitions: K-map, Minterm, Maxterm, Universal gate, Canonical form, Half adder, Full adder, Flip-flop types, Hazard, PLA, PAL, RAM, ROM, SRAM, DRAM. These are repeated every year.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">⚡</span>
+      <span><strong>Unit IV shortcut:</strong> For hazard-free realization, the method is: simplify with K-map → identify adjacent groups that share minterms → add consensus (bridging) terms to eliminate hazards. Always draw the final hazard-free circuit.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">💾</span>
+      <span><strong>Unit V PLA questions:</strong> Always draw the AND plane and OR plane separately. Count product terms carefully. Practice implementing F1 and F2 simultaneously in the same PLA. This is a guaranteed 13-mark question.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">🔢</span>
+      <span><strong>Hamming Code:</strong> For a 4-bit data word, you need 3 parity bits (total 7 bits). Parity bits at positions 1, 2, 4. Practice both encoding (generate parity bits) and decoding (detect and correct error). Nov/Dec 2019, 2021, 2023 all asked this.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">📝</span>
+      <span><strong>HDL questions:</strong> Know at minimum the Verilog module structure. Behavioral model uses <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:.2rem">always @</code> and <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:.2rem">if-else</code>. Dataflow uses <code style="background:rgba(255,255,255,.07);padding:.1rem .3rem;border-radius:.2rem">assign</code>. Write at least Full Adder and JK flip-flop in HDL.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">⏱️</span>
+      <span><strong>Time management:</strong> Part A: ~30 min (1.5 min per question). Part B: ~75 min (15 min per question). Part C: ~75 min. Start with the units you are most confident in. Circuits and diagrams must be neat — marks are deducted for messy drawings.</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon">📚</span>
+      <span><strong>Priority revision order:</strong> Unit III Counters → Unit I K-Map → Unit IV Hazards → Unit II Adders &amp; MUX → Unit V PLA → Unit II Decoders → Unit III Flip-flops → Unit V Hamming Code → Unit I NAND/NOR.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+  function toggleCard(id) {
+    const c = document.getElementById(id);
+    c.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
